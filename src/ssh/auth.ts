@@ -5,6 +5,7 @@ import { aes } from './aes.ts';
 import {
   buildKeyboardInteractiveAuthRequest,
   buildKeyboardInteractiveResponse,
+  buildNoneAuthRequest,
   buildPasswordAuthRequest,
   isSupportedPasswordPrompt,
   parseKeyboardInteractiveChallenge,
@@ -69,6 +70,10 @@ export class SSHAuth {
     password: string
   ): Uint8Array {
     return buildPasswordAuthRequest(username, password);
+  }
+
+  static buildNoneAuthRequest(username: string): Uint8Array {
+    return buildNoneAuthRequest(username);
   }
 
   static buildKeyboardInteractiveAuthRequest(username: string): Uint8Array {
