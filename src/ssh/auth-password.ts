@@ -66,6 +66,15 @@ export function buildPasswordAuthRequest(username: string, password: string): Ui
   );
 }
 
+export function buildNoneAuthRequest(username: string): Uint8Array {
+  return concat(
+    new Uint8Array([SSH_MSG_USERAUTH_REQUEST]),
+    encodeString(username),
+    encodeString('ssh-connection'),
+    encodeString('none'),
+  );
+}
+
 export function buildKeyboardInteractiveAuthRequest(username: string): Uint8Array {
   return concat(
     new Uint8Array([SSH_MSG_USERAUTH_REQUEST]),
